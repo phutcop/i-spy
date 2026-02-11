@@ -1,10 +1,13 @@
-function App() {
-  return (
-    <div>
-      <h1>I SPY</h1>
-      <p>Precision in the unnoticed.</p>
-    </div>
-  );
-}
+import { useAuth } from "./auth/AuthContext";
+import Login from "./auth/Login";
+import Layout from "./components/Layout";
 
-export default App;
+export default function App() {
+  const { user } = useAuth();
+
+  if (!user) {
+    return <Login />;
+  }
+
+  return <Layout />;
+}

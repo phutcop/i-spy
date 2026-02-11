@@ -1,0 +1,421 @@
+/* ===================================================
+   RESET
+=================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===================================================
+   THEME SYSTEM
+=================================================== */
+
+:root {
+  --radius: 10px;
+  --transition: 0.2s ease;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --panel: #111111;
+  --border: #1f1f1f;
+  --border-hover: #2c2c2c;
+  --text: #ffffff;
+  --muted: #777777;
+  --accent: #ffffff;
+}
+
+[data-theme="light"] {
+  --bg: #f5f5f5;
+  --panel: #ffffff;
+  --border: #e6e6e6;
+  --border-hover: #d6d6d6;
+  --text: #111111;
+  --muted: #666666;
+  --accent: #000000;
+}
+
+/* ===================================================
+   BASE
+=================================================== */
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  transition: background var(--transition), color var(--transition);
+}
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===================================================
+   HEADER
+=================================================== */
+
+.layout header {
+  padding: 28px 40px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+}
+
+.layout header h1 {
+  font-size: 1rem;
+  letter-spacing: 4px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-actions span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ===================================================
+   MAIN
+=================================================== */
+
+main {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 70px 40px 120px;
+}
+
+.section {
+  margin-bottom: 90px;
+}
+
+h2 {
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* ===================================================
+   INPUTS
+=================================================== */
+
+input,
+textarea {
+  width: 100%;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: border var(--transition), background var(--transition);
+}
+
+textarea {
+  resize: none;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--border-hover);
+}
+
+/* ===================================================
+   BUTTONS
+=================================================== */
+
+button {
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity var(--transition), transform 0.05s ease;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* ===================================================
+   VARIATION BLOCK
+=================================================== */
+
+.variation-item {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: var(--radius);
+  transition: border var(--transition);
+}
+
+.variation-item:hover {
+  border-color: var(--border-hover);
+}
+
+.variation-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+/* ===================================================
+   RESULT
+=================================================== */
+
+.result {
+  border: 1px solid var(--border-hover);
+  padding: 26px;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.result-text {
+  margin-top: 12px;
+}
+
+/* ===================================================
+   FLOATING ABOUT BUTTON
+=================================================== */
+
+.about-floating {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.4);
+  transition: transform 0.2s ease;
+}
+
+.about-floating:hover {
+  transform: scale(1.08);
+}
+
+/* ===================================================
+   MODAL
+=================================================== */
+
+.about-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.25s ease forwards;
+}
+
+.about-modal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 36px;
+  max-width: 520px;
+  width: 90%;
+  border-radius: var(--radius);
+  animation: scaleIn 0.25s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ===================================================
+   FOOTER
+=================================================== */
+
+.app-footer {
+  text-align: center;
+  padding: 28px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ===================================================
+   RESPONSIVE
+=================================================== */
+
+@media (max-width: 768px) {
+  main {
+    padding: 50px 20px 100px;
+  }
+
+  .layout header {
+    padding: 20px;
+  }
+
+  .control-buttons {
+    flex-direction: column;
+  }
+}
+/* =========================
+   LOGIN PAGE (MOBILE FIRST)
+========================= */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 48px 28px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.auth-header {
+  margin-bottom: 40px;
+}
+
+.auth-header h1 {
+  font-size: 1.4rem;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+
+.auth-header p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Form */
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-card input {
+  padding: 16px;
+  font-size: 0.95rem;
+  border-radius: 12px;
+}
+
+.auth-card button {
+  padding: 16px;
+  font-size: 0.8rem;
+  border-radius: 12px;
+}
+
+/* Error */
+
+.error {
+  color: #ff4d4d;
+  font-size: 0.85rem;
+}
+
+/* =========================
+   DESKTOP POLISH
+========================= */
+
+@media (min-width: 768px) {
+  .auth-card {
+    padding: 60px 40px;
+  }
+}
+/* =========================
+   ABOUT MODAL REDESIGN
+========================= */
+
+.about-modal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 40px;
+  max-width: 560px;
+  width: 92%;
+  border-radius: 14px;
+  animation: scaleIn 0.25s ease forwards;
+}
+
+.about-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.about-header h2 {
+  font-size: 1.2rem;
+  letter-spacing: 4px;
+  margin-bottom: 6px;
+}
+
+.about-tagline {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.about-section h3 {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.about-section p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.about-close {
+  width: 100%;
+}
